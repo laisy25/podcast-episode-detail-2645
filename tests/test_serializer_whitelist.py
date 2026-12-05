@@ -79,6 +79,20 @@ async def test_capability_tags_are_capped(client):
         assert len(guest["company"]["capability_tags"]) <= 5
 
 
+def test_capability_tags_six_inputs_five_outputs():
+    """明显写死一条：6 个标签进，5 个出。"""
+    company = serialize_company(
+        {
+            "id": "co-77",
+            "short_name": "示例企业",
+            "logo_url": "https://cdn.example-podcast.test/logo/co-77.png",
+            "capability_tags": ["一", "二", "三", "四", "五", "六"],
+            "certification_level": "C",
+        }
+    )
+    assert company["capability_tags"] == ["一", "二", "三", "四", "五"]
+
+
 def test_serialize_company_drops_unknown_and_contact_fields():
     raw = {
         "id": "co-9",

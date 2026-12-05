@@ -35,7 +35,7 @@ GET /api/mini/podcast/episodes/{slug}
 | 会员企业 | 800ms | `guests[].company = null` | 否（嘉宾姓名/头衔仍在） |
 
 - 四个调用**并发**发出，所以最坏耗时 ≈ 800ms，而不是 4×800ms；验收 3 要求「上游慢 2 秒时仍 1 秒内返回」，
-  实测 2s 上游下详情 862ms（见 `evidence/live-smoke.txt`）。
+  实测 2s 上游下详情 873ms（见 `evidence/live-smoke.txt`）。
 - 超时实现是 `asyncio.timeout()` 包住整次调用（建连+读+解析），同时把 httpx 自身超时设为同值。
   只依赖 httpx 的 read timeout 不够：它不覆盖建连与解析，也依赖底层 transport。
 - **不重试**。详情页不是后台任务，重试只会把首屏拖过 1 秒；上游恢复后下一次请求自然正常。

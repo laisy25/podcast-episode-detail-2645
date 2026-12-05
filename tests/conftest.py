@@ -57,8 +57,9 @@ def make_stub_handler(
     member_delay_ms: int = 0,
     fail_paths: tuple[str, ...] = (),
     per_source_delay_ms: dict | None = None,
+    extra_activities: int = 0,
 ) -> Callable[[httpx.Request], httpx.Response]:
-    """模拟上游网关：数据来自 fixtures，可按来源注入延迟/失败。
+    """模拟上游网关：数据来自 fixtures，可按来源注入延迟/失败/额外条目。
 
     保持行为与 app/services/stubs.py 一致，但跑在测试进程内，
     这样「上游慢 2 秒」不占真实端口，也不受 machine 负载影响。
@@ -66,6 +67,21 @@ def make_stub_handler(
     related = load_json("stub_related.json")
     companies = load_json("stub_member_companies.json")
     per_source_delay_ms = per_source_delay_ms or {}
+
+    activities = list(related["activities"])
+    if extra_activities:
+        # 排在已有条目之前，用来验证「最多 6 条」的截断真的发生在末尾
+        activities = [
+            {
+                "id": f"act-91{index:02d}",
+                "title": f"额外活动 {index}",
+                "status": "published",
+                "start_at": f"2026-12-0{index + 1}T09:00:00+08:00",
+                "url_path": f"/activities/act-91{index:02d}",
+                "summary": "压测截断用",
+            }
+            for index in range(extra_activities)
+        ] + activities
 
     async def handler(request: httpx.Request) -> httpx.Response:
         path = request.url.path
@@ -81,7 +97,7 @@ def make_stub_handler(
             return httpx.Response(500, json={"code": "UPSTREAM_ERROR"})
 
         if path.endswith("/related/activities"):
-            return httpx.Response(200, json={"items": related["activities"]})
+            return httpx.Response(200, json={"items": activities})
         if path.endswith("/related/courses"):
             return httpx.Response(200, json={"items": related["courses"]})
         if path.endswith("/related/opportunities"):

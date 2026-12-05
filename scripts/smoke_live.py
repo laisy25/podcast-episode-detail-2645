@@ -88,13 +88,17 @@ def start_server(port: int, extra_env: dict) -> subprocess.Popen:
     return process
 
 
-def stop_server(process: subprocess.Popen) -> None:
+def stop_server(process: subprocess.Popen) -> str:
     process.terminate()
     try:
         process.wait(timeout=10)
     except subprocess.TimeoutExpired:
         process.kill()
         process.wait(timeout=5)
+    try:
+        return (process.stdout.read() or "") if process.stdout else ""
+    except (ValueError, OSError):
+        return ""
 
 
 def round_normal() -> None:
@@ -137,6 +141,11 @@ def round_slow_upstream() -> None:
     process = start_server(port, {"PODCAST_RELATED_STUB_DELAY_MS": "2000"})
     print(f"\n--- 第 2 轮：相关推荐接口桩慢 2 秒（端口 {port}）---")
     try:
+        for path in ("related/activities", "related/courses", "related/opportunities"):
+            status, _, _, elapsed = http_get(f"{base}/api/stubs/{path}")
+            print(f"  接口桩 {path:24s} status={status} elapsed={elapsed * 1000:.0f}ms")
+            assert status == 200
+
         status, _, body, elapsed = http_get(f"{base}/api/mini/podcast/episodes/{PUBLISHED}")
         payload = json.loads(body)
         print(f"GET 详情            status={status} elapsed={elapsed * 1000:.0f}ms")
@@ -147,7 +156,13 @@ def round_slow_upstream() -> None:
         assert payload["related_items"] == []
         assert payload["title"].startswith("供应链协同")
     finally:
-        stop_server(process)
+        logs = stop_server(process)
+
+    degraded = [line.strip() for line in logs.splitlines() if "degraded" in line]
+    print(f"  服务端降级日志（{len(degraded)} 条，逐上游）:")
+    for line in degraded:
+        print(f"    {line}")
+    assert len(degraded) >= 3, "应有三个上游各自记录一次降级"
 
 
 def main() -> int:

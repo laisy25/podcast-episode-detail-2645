@@ -96,6 +96,21 @@ async def test_fast_upstream_is_fast(make_client):
     assert elapsed < 0.5
 
 
+async def test_related_items_are_truncated_to_six(make_client):
+    """9 条可用候选，只回 6 条：超出的按 (start_at, id) 排在后面被丢弃。"""
+    client, _ = await make_client(make_stub_handler(extra_activities=3))
+
+    response, elapsed = await _timed_get(client)
+
+    assert response.status_code == 200
+    items = response.json()["related_items"]
+    assert len(items) == 6
+    ids = [item["id"] for item in items]
+    assert ids[:3] == ["act-9100", "act-9101", "act-9102"]
+    # 第 7 条起（原列表末尾的商机）被丢弃
+    assert "opp-4004" not in ids
+
+
 @pytest.mark.parametrize("delay_ms", [1500, 2000])
 async def test_budget_holds_for_various_upstream_delays(make_client, delay_ms):
     client, _ = await make_client(make_stub_handler(related_delay_ms=delay_ms))

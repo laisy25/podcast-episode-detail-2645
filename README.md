@@ -44,6 +44,13 @@
 `play.mode = external_embed` 时是
 `{"mode": "external_embed", "platform": "小宇宙", "external_url": "…"}`。
 
+几条固定规则：
+
+- `related_items` 最多 6 条：可用候选多于 6 时按 `(start_at, id)` 排序后截断，第 7 条起直接丢弃（`tests/test_related_timeout.py::test_related_items_are_truncated_to_six`）；
+- 嘉宾企业 `capability_tags` 最多 5 个，上游给 6 个也只回 5 个（`tests/test_serializer_whitelist.py::test_capability_tags_six_inputs_five_outputs`）；
+- `guests[].company` 在上游超时/缺数据时为 `null`，嘉宾姓名与头衔照常返回；
+- 404 一律 `code=EPISODE_UNAVAILABLE`，响应体不含标题、slug 等节目内容。
+
 ## 跑起来
 
 ```bash
@@ -78,7 +85,7 @@ uvicorn app.main:app --port 8080
 ## 测试
 
 ```bash
-python -m pytest                 # 69 passed, 2 skipped
+python -m pytest                 # 71 passed, 2 skipped
 ```
 
 - 行为用例跑 SQLite（每个用例一套干净库）；
@@ -87,7 +94,7 @@ python -m pytest                 # 69 passed, 2 skipped
 
 ```bash
 export PODCAST_TEST_PG_DSN=postgresql+psycopg://postgres@127.0.0.1:55433/podcast
-python -m pytest                 # 71 passed
+python -m pytest                 # 73 passed
 python scripts/record_pg.py      # 只跑 PG 用例并写 evidence/pg-integration.txt
 ```
 
@@ -101,8 +108,8 @@ python scripts/smoke_live.py --out evidence/live-smoke.txt
 
 | 文件 | 内容 |
 | --- | --- |
-| `evidence/tests.txt` | `python -m pytest` 完整输出（含真 PostgreSQL 用例） |
-| `evidence/live-smoke.txt` | 真起 uvicorn 的两轮 HTTP 冒烟：正常 82ms / 上游慢 2s 时 862ms 且 `related_items=[]` |
+| `evidence/tests.txt` | `python -m pytest` 完整输出（73 passed，含 2 个真 PostgreSQL 用例） |
+| `evidence/live-smoke.txt` | 真起 uvicorn 的两轮 HTTP 冒烟：正常 82ms / 上游慢 2s 时 873ms 且 `related_items=[]`，含三个上游逐条降级日志 |
 | `evidence/pg-integration.txt` | 真 PostgreSQL 16.9 上的迁移 + 端到端 + 唯一索引用例 |
 | `docs/openapi.json` | 导出的 OpenAPI（`tests/test_openapi.py` 会校验它与代码一致） |
 | `fixtures/*.json` | 虚构演示数据（域名全部 `.test`，企业名一律「示例…」） |
@@ -140,7 +147,7 @@ app/                FastAPI 应用（api/ 路由，services/ 上游客户端与�
 alembic/            迁移（20261206_0001 建 4 张表）
 fixtures/           虚构演示数据
 scripts/            灌数据、导出 OpenAPI、真 HTTP 冒烟、测试与 PG 证据
-tests/              71 个用例（4 条验收逐条覆盖）
+tests/              73 个用例（4 条验收逐条覆盖）
 docs/openapi.json   导出的 OpenAPI 契约
 evidence/           跑出来的证据
 ```
