@@ -114,6 +114,28 @@ python scripts/smoke_live.py --out evidence/live-smoke.txt
 | `docs/openapi.json` | 导出的 OpenAPI（`tests/test_openapi.py` 会校验它与代码一致） |
 | `fixtures/*.json` | 虚构演示数据（域名全部 `.test`，企业名一律「示例…」） |
 
+### 实测摘要（摘录，完整输出见上面几个文件）
+
+```
+$ python -m pytest
+============================= 73 passed in 10.38s =============================
+
+$ python scripts/smoke_live.py     # 第 2 轮：接口桩被调成慢 2 秒
+  接口桩 related/activities       status=200 elapsed=2018ms
+  接口桩 related/courses          status=200 elapsed=2018ms
+  接口桩 related/opportunities    status=200 elapsed=2005ms
+GET 详情            status=200 elapsed=873ms
+  related_items   = []
+  服务端降级日志（3 条，逐上游）:
+    upstream degraded source=/related/activities elapsed_ms=809 reason=timeout timeout_ms=800
+    upstream degraded source=/related/courses elapsed_ms=807 reason=timeout timeout_ms=800
+    upstream degraded source=/related/opportunities elapsed_ms=806 reason=timeout timeout_ms=800
+```
+
+`/stream` 的签名规则：`{PODCAST_STREAM_BASE_URL}/{stream_object_key}?exp=<unix 秒>&sig=<hmac>`，
+`exp = 当前时间 + 300s`，`sig = HMAC-SHA256(PODCAST_STREAM_SIGN_SECRET, "{object_key}:{exp}")` 前 32 位十六进制；
+未设置密钥时不带 `sig`（仅本机演示）。
+
 ## 对接点（上线前要和谁对齐什么）
 
 1. **会员数据模块（S2-CRM）**：`GET {PODCAST_STUB_BASE_URL}/member/companies?ids=co-1,co-2` →
