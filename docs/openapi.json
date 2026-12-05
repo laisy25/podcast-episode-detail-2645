@@ -1,0 +1,379 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "会员空间平台 · 创始人播客 · 节目详情接口",
+    "description": "会员空间平台 · 创始人播客栏目（小程序端）只读接口。\n\n- 详情聚合：基本信息、rich-text 摘要、章节、嘉宾卡（含会员企业摘要）、相关推荐、合作披露、播放信息、外部收听链接。\n- 摘要由服务端把 Markdown 转成小程序 rich-text 节点数组，并在服务端剔除脚本、事件属性与外链图片。\n- 相关推荐依赖活动/课程/商机三个上游，单次调用 800ms 超时；超时的块返回空数组，不影响主体。\n- 未发布、已下架、已归档、不存在的节目统一返回 404，`code=EPISODE_UNAVAILABLE`。\n\n错误体统一为 `{\"code\": \"...\", \"message\": \"...\", \"detail\": ...}`。\n",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/mini/podcast/episodes/{slug}": {
+      "get": {
+        "tags": [
+          "mini-podcast"
+        ],
+        "summary": "节目详情聚合（小程序端）",
+        "operationId": "get_episode_detail_api_mini_podcast_episodes__slug__get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Episode Detail Api Mini Podcast Episodes  Slug  Get"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "未发布 / 已下架 / 已归档 / 不存在，code=EPISODE_UNAVAILABLE"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/mini/podcast/episodes/{slug}/stream": {
+      "get": {
+        "tags": [
+          "mini-podcast"
+        ],
+        "summary": "self_hosted 播放地址（302 到现签的媒体地址）",
+        "operationId": "get_episode_stream_api_mini_podcast_episodes__slug__stream_get",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "302": {
+            "description": "带签名的媒体地址"
+          },
+          "404": {
+            "description": "EPISODE_UNAVAILABLE"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stubs/related/activities": {
+      "get": {
+        "tags": [
+          "stubs"
+        ],
+        "summary": "接口桩：公开/报名中的活动",
+        "operationId": "stub_activities_api_stubs_related_activities_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Stub Activities Api Stubs Related Activities Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stubs/related/courses": {
+      "get": {
+        "tags": [
+          "stubs"
+        ],
+        "summary": "接口桩：公开/报名中的课程",
+        "operationId": "stub_courses_api_stubs_related_courses_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Stub Courses Api Stubs Related Courses Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stubs/related/opportunities": {
+      "get": {
+        "tags": [
+          "stubs"
+        ],
+        "summary": "接口桩：公开商机",
+        "operationId": "stub_opportunities_api_stubs_related_opportunities_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 10,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Stub Opportunities Api Stubs Related Opportunities Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/stubs/member/companies": {
+      "get": {
+        "tags": [
+          "stubs"
+        ],
+        "summary": "接口桩：会员企业摘要（含联系字段，供白名单测试）",
+        "operationId": "stub_member_companies_api_stubs_member_companies_get",
+        "parameters": [
+          {
+            "name": "ids",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "Ids"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Stub Member Companies Api Stubs Member Companies Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/healthz": {
+      "get": {
+        "tags": [
+          "ops"
+        ],
+        "summary": "存活探针",
+        "operationId": "healthz_healthz_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Healthz Healthz Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "mini-podcast",
+      "description": "小程序端播客接口（只读）"
+    },
+    {
+      "name": "stubs",
+      "description": "本单自带的上游接口桩，仅联调用；上线时指向真实网关"
+    }
+  ]
+}

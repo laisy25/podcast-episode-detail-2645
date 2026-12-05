@@ -1,0 +1,18 @@
+# 真 PostgreSQL 用例（由 scripts/record_pg.py 生成）
+# DSN: postgresql+psycopg://postgres@127.0.0.1:55433/podcast
+# 命令: python -m pytest tests/test_pg_schema.py -v
+#
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\36315\AppData\Local\Programs\Python\Python314\python.exe
+hypothesis profile 'default'
+Using --randomly-seed=4223302108
+rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2645
+configfile: pytest.ini
+plugins: anyio-4.15.1, hypothesis-6.170.28, asyncio-1.5.0, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+tests/test_pg_schema.py::test_postgresql_unique_slug_index_is_enforced PASSED [ 50%]
+tests/test_pg_schema.py::test_postgresql_migration_and_detail_endpoint PASSED [100%]
+
+============================== 2 passed in 1.55s ==============================

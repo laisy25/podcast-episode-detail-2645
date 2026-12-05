@@ -1,0 +1,148 @@
+{
+  "episodes": [
+    {
+      "slug": "ep-042-supply-chain-2026",
+      "title": "供应链协同：把交期从 45 天压到 21 天",
+      "subtitle": "第 42 期 · 与两家会员企业创始人对谈",
+      "cover_url": "https://cdn.example-podcast.test/covers/ep-042.jpg",
+      "channel_id": "ch-founder-talk",
+      "channel_name": "创始人播客",
+      "duration_sec": 2634,
+      "published_at": "2026-11-18T10:00:00+08:00",
+      "status": "published",
+      "summary_markdown": "## 本期看点\n\n这一期我们聊**供应链协同**里的三个反直觉结论。\n\n- 交期不是压供应商，而是压信息延迟\n- 库存不是越少越好，而是「可见」比「少」重要\n- 协同的前提是先把内部口径统一\n\n> 嘉宾原话：把报表对齐，比把价格谈下来更难。\n\n![本期现场](https://cdn.example-podcast.test/photos/ep-042.jpg)\n\n完整文字稿见 [官网专题](https://www.example-podcast.test/topic/scm)。\n\n```text\n示例：这里出现 <script> 只是被展示的代码样例\n```\n",
+      "disclosure_text": "本期节目由会员企业「示例智造」提供场地支持，内容与观点由嘉宾独立表达，未收取推广费用。",
+      "play_mode": "self_hosted",
+      "stream_object_key": "episodes/2026/ep-042/master.m4a",
+      "embed_platform": null,
+      "embed_url": null,
+      "chapters": [
+        {"start_sec": 0, "title": "开场与嘉宾介绍", "position": 1},
+        {"start_sec": 312, "title": "45 天交期是怎么算出来的", "position": 2},
+        {"start_sec": 1284, "title": "信息延迟的三个来源", "position": 3},
+        {"start_sec": 2011, "title": "给中小企业的三条落地建议", "position": 4}
+      ],
+      "guests": [
+        {
+          "display_name": "林岸",
+          "job_title": "创始人",
+          "role": "主持人",
+          "company_id": "co-1001",
+          "position": 1
+        },
+        {
+          "display_name": "周予同",
+          "job_title": "供应链负责人",
+          "role": "嘉宾",
+          "company_id": "co-1002",
+          "position": 2
+        },
+        {
+          "display_name": "陈默",
+          "job_title": "联合创始人",
+          "role": "嘉宾",
+          "company_id": "co-1003",
+          "position": 3
+        }
+      ],
+      "external_links": [
+        {"platform": "小宇宙", "url": "https://www.example-podcast.test/xiaoyuzhou/ep-042", "position": 1},
+        {"platform": "Apple Podcasts", "url": "https://www.example-podcast.test/apple/ep-042", "position": 2},
+        {"platform": "QQ 音乐", "url": "https://www.example-podcast.test/qqmusic/ep-042", "position": 3}
+      ]
+    },
+    {
+      "slug": "ep-043-overseas-expansion",
+      "title": "出海第一年：先建渠道还是先建品牌",
+      "subtitle": "第 43 期 · 外部平台同步播出",
+      "cover_url": "https://cdn.example-podcast.test/covers/ep-043.jpg",
+      "channel_id": "ch-founder-talk",
+      "channel_name": "创始人播客",
+      "duration_sec": 1980,
+      "published_at": "2026-11-25T10:00:00+08:00",
+      "status": "published",
+      "summary_markdown": "## 本期看点\n\n品牌与渠道的先后顺序，取决于**复购结构**。\n\n1. 先算清楚单客获取成本\n2. 再看渠道是否能沉淀品牌资产\n3. 最后才是投放节奏\n\n<div onclick=\"track()\">点击这里看完整花絮</div>\n\n<script>window.location='https://evil.example.com'</script>\n\n![外部图床的图](https://images.example-cdn.com/ep-043.jpg)\n",
+      "disclosure_text": "本期为合作内容，外部平台播出，商务合作不影响嘉宾观点。",
+      "play_mode": "external_embed",
+      "stream_object_key": null,
+      "embed_platform": "小宇宙",
+      "embed_url": "https://www.example-podcast.test/embed/ep-043",
+      "chapters": [
+        {"start_sec": 0, "title": "开场", "position": 1},
+        {"start_sec": 540, "title": "渠道与品牌的取舍", "position": 2}
+      ],
+      "guests": [
+        {
+          "display_name": "苏禾",
+          "job_title": "海外业务负责人",
+          "role": "嘉宾",
+          "company_id": "co-1002",
+          "position": 1
+        }
+      ],
+      "external_links": [
+        {"platform": "小宇宙", "url": "https://www.example-podcast.test/xiaoyuzhou/ep-043", "position": 1}
+      ]
+    },
+    {
+      "slug": "ep-044-draft-topic",
+      "title": "（未发布）组织能力建设的三个误区",
+      "subtitle": "第 44 期 · 剪辑中",
+      "cover_url": null,
+      "channel_id": "ch-founder-talk",
+      "channel_name": "创始人播客",
+      "duration_sec": 0,
+      "published_at": null,
+      "status": "draft",
+      "summary_markdown": "## 草稿\n\n尚未发布。\n",
+      "disclosure_text": "",
+      "play_mode": "self_hosted",
+      "stream_object_key": "episodes/2026/ep-044/master.m4a",
+      "embed_platform": null,
+      "embed_url": null,
+      "chapters": [],
+      "guests": [],
+      "external_links": []
+    },
+    {
+      "slug": "ep-041-old-season",
+      "title": "（已下架）第一季回顾",
+      "subtitle": "第一季合集",
+      "cover_url": "https://cdn.example-podcast.test/covers/ep-041.jpg",
+      "channel_id": "ch-founder-talk",
+      "channel_name": "创始人播客",
+      "duration_sec": 1200,
+      "published_at": "2026-06-01T10:00:00+08:00",
+      "status": "unpublished",
+      "summary_markdown": "## 下架说明\n\n本集因版权原因暂时下架。\n",
+      "disclosure_text": "",
+      "play_mode": "self_hosted",
+      "stream_object_key": "episodes/2026/ep-041/master.m4a",
+      "embed_platform": null,
+      "embed_url": null,
+      "chapters": [{"start_sec": 0, "title": "开场", "position": 1}],
+      "guests": [],
+      "external_links": []
+    },
+    {
+      "slug": "ep-030-archived-pilot",
+      "title": "（已归档）试播集",
+      "subtitle": "栏目试播",
+      "cover_url": null,
+      "channel_id": "ch-founder-talk",
+      "channel_name": "创始人播客",
+      "duration_sec": 600,
+      "published_at": "2025-12-01T10:00:00+08:00",
+      "status": "archived",
+      "summary_markdown": "## 归档\n\n试播集仅内部留存。\n",
+      "disclosure_text": "",
+      "play_mode": "self_hosted",
+      "stream_object_key": "episodes/2025/ep-030/master.m4a",
+      "embed_platform": null,
+      "embed_url": null,
+      "chapters": [],
+      "guests": [],
+      "external_links": []
+    }
+  ]
+}

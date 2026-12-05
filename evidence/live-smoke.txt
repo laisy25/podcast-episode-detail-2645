@@ -1,0 +1,19 @@
+seeded -> smoke.db
+--- 第 1 轮：正常上游（端口 63382）---
+GET 详情            status=200 elapsed=83ms
+  title           = 供应链协同：把交期从 45 天压到 21 天
+  chapters        = 4 条
+  guests          = 3 位，首位企业=示例智造
+  related_items   = 6 条
+  summary 节点数  = 7
+  play            = {'mode': 'self_hosted', 'stream_path': '/api/mini/podcast/episodes/ep-042-supply-chain-2026/stream', 'stream_expires_in_sec': 300}
+GET 下架节目        status=404 code=EPISODE_UNAVAILABLE
+GET 播放地址        status=302 location=https://media.example-podcast.test/podcast/episodes/2026/ep-042/master.m4a?exp=1796507070&sig=bb5911139bcb8503f0686dc233839bff
+GET /openapi.json   status=200 paths=7
+
+--- 第 2 轮：相关推荐接口桩慢 2 秒（端口 63410）---
+GET 详情            status=200 elapsed=873ms
+  related_items   = []
+  title 仍返回    = 供应链协同：把交期从 45 天压到 21 天
+
+SMOKE OK: 两轮真 HTTP 冒烟通过

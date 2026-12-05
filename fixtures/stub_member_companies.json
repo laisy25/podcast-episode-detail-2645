@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "id": "co-1001",
+      "short_name": "示例智造",
+      "logo_url": "https://cdn.example-podcast.test/logo/co-1001.png",
+      "capability_tags": ["精密加工", "小批量试产", "质量管理", "供应链协同", "数字化产线", "海外认证", "仓储配送"],
+      "certification_level": "A",
+      "contact_person": "对接人一",
+      "phone": "13800000001",
+      "mobile": "13800000002",
+      "wechat": "example_wechat_1001",
+      "email": "lin.an@example-company.test"
+    },
+    {
+      "id": "co-1002",
+      "short_name": "示例供应链",
+      "logo_url": "https://cdn.example-podcast.test/logo/co-1002.png",
+      "capability_tags": ["跨境物流", "关务合规", "海外仓"],
+      "certification_level": "B",
+      "contact_person": "对接人二",
+      "phone": "13800000003",
+      "mobile": "13800000004",
+      "wechat": "example_wechat_1002",
+      "email": "zhou.yutong@example-company.test"
+    },
+    {
+      "id": "co-1003",
+      "short_name": "示例数据",
+      "logo_url": "https://cdn.example-podcast.test/logo/co-1003.png",
+      "capability_tags": ["数据治理", "指标体系", "报表自动化", "内部审计"],
+      "certification_level": "C",
+      "contact_person": "对接人三",
+      "phone": "13800000005",
+      "mobile": "13800000006",
+      "wechat": "example_wechat_1003",
+      "email": "chen.mo@example-company.test"
+    }
+  ]
+}

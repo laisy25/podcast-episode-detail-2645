@@ -1,0 +1,28 @@
+# 测试记录（由 scripts/record_tests.py 生成，请勿手改）
+# 生成时间: 2026-12-06T05:39:25+08:00
+# 命令: python -m pytest
+# 环境: python 3.14.0 on Windows-11-10.0.26300-SP0
+fastapi 0.141.1 | starlette 1.6.0 | sqlalchemy 2.1.9 | pydantic 2.13.5 | httpx 0.28.1
+# 耗时: 14.5s
+# 说明: 行为用例跑 SQLite；设置 PODCAST_TEST_PG_DSN 时额外跑真 PostgreSQL + Alembic 用例。
+#
+============================= test session starts =============================
+platform win32 -- Python 3.14.0, pytest-9.2.0, pluggy-1.7.0
+Using --randomly-seed=464304499
+rootdir: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2645
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.15.1, hypothesis-6.170.28, asyncio-1.5.0, cov-7.1.0, randomly-5.1.0, rerunfailures-16.7, xdist-3.8.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collected 71 items
+
+tests\test_openapi.py ......                                             [  8%]
+tests\test_unavailable.py ...........                                    [ 23%]
+tests\test_serializer_whitelist.py ..........                            [ 38%]
+tests\test_related_timeout.py .......                                    [ 47%]
+tests\test_repository.py ......                                          [ 56%]
+tests\test_pg_schema.py ..                                               [ 59%]
+tests\test_rich_text.py ................                                 [ 81%]
+tests\test_episode_detail.py .............                               [100%]
+
+============================= 71 passed in 11.17s =============================

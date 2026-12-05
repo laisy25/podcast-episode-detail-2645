@@ -1,0 +1,96 @@
+{
+  "activities": [
+    {
+      "id": "act-2001",
+      "title": "供应链协同闭门会（第 6 期）",
+      "status": "registration_open",
+      "start_at": "2026-12-18T14:00:00+08:00",
+      "url_path": "/activities/act-2001",
+      "summary": "20 人闭门，需报名审核"
+    },
+    {
+      "id": "act-2002",
+      "title": "会员开放日：智造工厂参观",
+      "status": "published",
+      "start_at": "2026-12-22T09:30:00+08:00",
+      "url_path": "/activities/act-2002",
+      "summary": "限 30 人"
+    },
+    {
+      "id": "act-2003",
+      "title": "（已结束）年度会员大会",
+      "status": "closed",
+      "start_at": "2026-10-10T09:00:00+08:00",
+      "url_path": "/activities/act-2003",
+      "summary": "已结束"
+    },
+    {
+      "id": "act-2004",
+      "title": "（草稿）跨境专场",
+      "status": "draft",
+      "start_at": "2027-01-08T14:00:00+08:00",
+      "url_path": "/activities/act-2004",
+      "summary": "未公开"
+    }
+  ],
+  "courses": [
+    {
+      "id": "crs-3001",
+      "title": "交期承诺与产能排程（线上课）",
+      "status": "public",
+      "start_at": "2026-12-15T20:00:00+08:00",
+      "url_path": "/courses/crs-3001",
+      "summary": "2 课时"
+    },
+    {
+      "id": "crs-3002",
+      "title": "关务合规入门（报名中）",
+      "status": "enrolling",
+      "start_at": "2026-12-20T20:00:00+08:00",
+      "url_path": "/courses/crs-3002",
+      "summary": "3 课时"
+    },
+    {
+      "id": "crs-3003",
+      "title": "（已结课）数据口径统一",
+      "status": "finished",
+      "start_at": "2026-09-01T20:00:00+08:00",
+      "url_path": "/courses/crs-3003",
+      "summary": "已结课"
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "opp-4001",
+      "title": "寻精密结构件小批量打样供应商",
+      "status": "public",
+      "start_at": "2026-12-10T10:00:00+08:00",
+      "url_path": "/opportunities/opp-4001",
+      "summary": "首批 200 件"
+    },
+    {
+      "id": "opp-4002",
+      "title": "（已关闭）海外仓合作征集",
+      "status": "closed",
+      "start_at": "2026-11-01T10:00:00+08:00",
+      "url_path": "/opportunities/opp-4002",
+      "summary": "已关闭"
+    },
+    {
+      "id": "opp-4003",
+      "title": "（草稿）注塑件年度框架",
+      "status": "draft",
+      "start_at": "2027-02-01T10:00:00+08:00",
+      "url_path": "/opportunities/opp-4003",
+      "summary": "未公开"
+    },
+    {
+      "id": "opp-4004",
+      "title": "寻会员企业共建联合实验室",
+      "status": "public",
+      "start_at": "2026-12-28T10:00:00+08:00",
+      "url_path": "/opportunities/opp-4004",
+      "summary": "长期合作"
+    }
+  ]
+}
